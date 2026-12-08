@@ -1,0 +1,7 @@
+build/
+dist/
+snap/
+*.log
+.DS_Store
+chicken-remote/Key.swift
+chicken-remote/link/
