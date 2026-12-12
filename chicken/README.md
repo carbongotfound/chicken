@@ -4,11 +4,27 @@ A little chick that lives in your Mac's notch and next to your cursor. Hover the
 
 Runs on your own Claude Code login, so it uses your Claude plan. No API keys.
 
-## Install
+## Requirements
 
-Open **Chicken.dmg** and drag Chicken onto Applications. The first time you open it, macOS may say it can't check the app: open System Settings > Privacy & Security and click **Open Anyway** (Chicken isn't notarized by Apple).
+Needs macOS 14 or later (Liquid Glass on macOS 26 and later), Xcode (or CLT with the SwiftUI macro plugin), and Claude Code installed and logged in (`claude` in Terminal once).
 
-Setup walks you through Claude Code, Screen Recording and Accessibility (drag the floating Chicken into the list), the microphone, and the Kokoro voice. Needs macOS 14 or later (Liquid Glass on macOS 26 and later) and Claude Code installed and logged in (`claude` in Terminal once).
+## Build
+
+On a Mac with Xcode:
+
+```bash
+bash build.sh
+```
+
+That builds a universal app, runs the self test, and writes `dist/Chicken.dmg`. Open the DMG and drag Chicken onto Applications. The first time you open it, macOS may say it can't check the app: open System Settings > Privacy & Security and click **Open Anyway**.
+
+Setup walks you through Claude Code, Screen Recording and Accessibility (drag the floating Chicken into the list), the microphone, and the Kokoro voice.
+
+Quick Apple-silicon-only build without a DMG:
+
+```bash
+ARCHS=arm64 NO_DMG=1 bash build.sh
+```
 
 ## Use
 
@@ -19,10 +35,12 @@ Setup walks you through Claude Code, Screen Recording and Accessibility (drag th
 - `agent: find the cheapest flights to Dubai next week` starts a background agent in `~/Chicken Agents`.
 - The gear in the bubble opens settings (shortcut, models, voice, sounds, chick colour, open at login).
 
-## Build
-
-On a Mac with Xcode (the Command Line Tools alone may lack the SwiftUI macro plugin): `bash build.sh`. It builds a universal app, runs the self test and writes `dist/Chicken.dmg`.
+## Credits
 
 The Kokoro voice is downloaded on first use from the sherpa-onnx releases (engine v1.13.7 and kokoro-multi-lang-v1_0). Kokoro-82M is Apache 2.0.
 
-Design direction follows [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (@heydamir), CC BY 4.0.
+Design direction follows [unslop](https://github.com/heydamir/unslop), CC BY 4.0.
+
+## License
+
+GNU Affero General Public License v3.0. See [LICENSE](../LICENSE) at the repository root.
