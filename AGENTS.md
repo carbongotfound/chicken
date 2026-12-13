@@ -1,11 +1,10 @@
 # Chicken: source for AI agents
 
-Read this first if you are an AI coding agent picking up this code. It is two native macOS apps written in plain Swift (AppKit + SwiftUI), built with `swiftc` from shell scripts. There is no Xcode project, no Swift package and no third-party Swift dependency.
+Read this first if you are an AI coding agent picking up this code. It is a native macOS app written in plain Swift (AppKit + SwiftUI), built with `swiftc` from shell scripts. There is no Xcode project, no Swift package and no third-party Swift dependency.
 
 - `chicken/`: **Chicken**, a HeyClicky-style assistant. A bubble drops out of the MacBook notch on hover, a small chick follows the cursor, and it answers questions about the screen, points at and circles things, draws cartoon diagrams on a whiteboard, speaks and listens, and can drive the mouse and keyboard. All model calls go through the user's own `claude` CLI (Claude Code), so it runs on their Claude plan with no API keys.
-- `chicken-remote/`: **Chicken Remote**, a tiny LAN remote control. `ChickenRemote.app` runs on one Mac (the "MacBook"), `mbctl` runs on another (the "Mac mini") and finds it over Bonjour with no IP entry, then sends signed commands: screenshot, move, click, drag, scroll, type, key, open, info.
 
-`chicken/README.md` is the end-user readme (install and use).
+`chicken/README.md` is the end-user readme (install and use). Prebuilt installers ship as `Chicken.dmg` on [GitHub Releases](https://github.com/carbongotfound/chicken/releases/latest).
 
 ## Requirements
 
@@ -23,9 +22,6 @@ ARCHS=arm64 NO_DMG=1 bash build.sh              # quick Apple-silicon-only build
 APP=/Applications/Chicken.app ARCHS=arm64 NO_DMG=1 bash build.sh   # build straight into the installed app
 bash release.command                            # universal build + DMG, then installs to /Applications and relaunches
 bash dev.command                                # dev build with -D CHICKEN_TEST hooks, installed in place, logs to run.log
-
-cd ../chicken-remote
-bash build.command                              # makes Key.swift once, builds both apps, writes dist/ChickenRemote.zip, starts the relay
 ```
 
 Signing: the scripts sign with the first "Apple Development" or "Developer ID Application" identity in the keychain, or ad-hoc if there is none. A real identity matters: macOS keeps Screen Recording and Accessibility grants across rebuilds only when the signature stays the same. Ad-hoc builds lose them every time.
@@ -55,15 +51,6 @@ Other files: `Theme.swift` (colours, type, LevelBars and so on), `Setup.swift` a
 - `KeyPanel.constrainFrameRect` is overridden so macOS doesn't push the panel below the menu bar, and `sendEvent` makes it key on the first click.
 - A regular (non-LSUIElement) app's distributed notifications are suspended while it isn't frontmost. Test hooks observe with `.deliverImmediately`.
 - Raw strings containing `"#` need `##"…"##` delimiters.
-
-## How Chicken Remote works
-
-- `Shared.swift`: Bonjour type `_chickenremote._tcp`, newline-framed JSON, an HMAC-SHA256 envelope over `ts\nnonce\nbody` with a 30 second window and nonce replay protection, and a check that only accepts private-LAN peers.
-- `Agent.swift` (ChickenRemote.app, menu bar only, bundle id `app.chicken.Remote`): an NWListener advertised over Bonjour, ScreenCaptureKit screenshots (longest side 1568 px), CGEvent input that types one character per event (Terminal drops multi-character events), and an SMAppService login item. While driven it holds a no-display-sleep activity for 30 minutes after the last command so the Mac doesn't lock mid-session. Needs Accessibility and Screen Recording.
-- `Client.swift` (`mbctl`): `mbctl watch <folder>` relays `inbox/*.json` to the agent and writes `outbox/<name>.json` (plus `.png` for screenshots). Write each command to a temp name and rename it into `inbox/`, or the relay can read a half-written file. `mbctl selftest` checks the signing code.
-- **The shared key**: `build.command` generates `Key.swift` (`openssl rand -hex 32`, chmod 600) the first time and compiles it into both apps. It is not in this archive on purpose. Never commit it or share a built `ChickenRemote.zip`, since anyone with that key on the same network can control the Mac.
-
-Commands look like `{"cmd":"click","x":960,"y":18}`, `{"cmd":"type","text":"hello"}`, `{"cmd":"key","text":"cmd+shift+g"}`, `{"cmd":"screenshot"}`. Screenshot coordinates are what `move` and `click` take.
 
 ## Credits
 

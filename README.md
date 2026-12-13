@@ -4,7 +4,11 @@ A macOS assistant chick that lives in your notch and follows your cursor. Hover 
 
 It runs through your own Claude Code login, so it uses your Claude plan. No API keys.
 
-This repository also includes **Chicken Remote**, a small LAN companion: `ChickenRemote.app` on one Mac and `mbctl` on another, discovered over Bonjour. Commands are HMAC-signed. The shared secret lives in `chicken-remote/Key.swift`, which is gitignored and generated locally the first time you build (`openssl rand -hex 32` via `build.command`). Never commit that file or share a built zip that embeds it.
+## Download / Install
+
+Grab the latest `Chicken.dmg` from [GitHub Releases](https://github.com/carbongotfound/chicken/releases/latest). Open the DMG and drag Chicken into Applications.
+
+On first launch, macOS may ask you to allow the app under System Settings > Privacy & Security. Setup walks through Claude Code and the required permissions (Screen Recording, Accessibility, Microphone). The Kokoro voice downloads on first use (about 380 MB).
 
 ## Requirements
 
@@ -17,8 +21,6 @@ This repository also includes **Chicken Remote**, a small LAN companion: `Chicke
 ## Build from source
 
 There is no Xcode project and no Swift package. Builds use `swiftc` from the shell scripts.
-
-### Chicken
 
 ```bash
 cd chicken
@@ -33,16 +35,7 @@ The Kokoro voice downloads on first use from the sherpa-onnx releases (engine v1
 
 Signing uses the first Apple Development or Developer ID Application identity in the keychain, or ad-hoc if none is found. A stable identity keeps Screen Recording and Accessibility grants across rebuilds; ad-hoc builds lose them each time. Prefer installing over the same path (for example `/Applications/Chicken.app`) so System Settings does not list multiple Chickens.
 
-### Chicken Remote
-
-```bash
-cd chicken-remote
-bash build.command
-```
-
-That generates `Key.swift` once if missing, builds `ChickenRemote.app` and `mbctl`, writes `dist/ChickenRemote.zip`, and starts the relay watching `link/`.
-
-## Use (Chicken)
+## Use
 
 - **Hover the notch**: the bubble opens. Type and press Return. Move away and it folds back.
 - **Hold Option-Space**: talk, release to send. **Tap Option-Space**: hands-free; tap again to send. When you talk, it can reply with on-device Kokoro TTS and captions.
