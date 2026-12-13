@@ -4,11 +4,17 @@ A little chick that lives in your Mac's notch and next to your cursor. Hover the
 
 Runs on your own Claude Code login, so it uses your Claude plan. No API keys.
 
+## Download / Install
+
+Grab the latest `Chicken.dmg` from [GitHub Releases](https://github.com/carbongotfound/chicken/releases/latest). Open the DMG and drag Chicken onto Applications. The first time you open it, macOS may say it can't check the app: open System Settings > Privacy & Security and click **Open Anyway**.
+
+Setup walks you through Claude Code, Screen Recording and Accessibility (drag the floating Chicken into the list), the microphone, and the Kokoro voice.
+
 ## Requirements
 
 Needs macOS 14 or later (Liquid Glass on macOS 26 and later), Xcode (or CLT with the SwiftUI macro plugin), and Claude Code installed and logged in (`claude` in Terminal once).
 
-## Build
+## Build from source
 
 On a Mac with Xcode:
 
@@ -16,9 +22,7 @@ On a Mac with Xcode:
 bash build.sh
 ```
 
-That builds a universal app, runs the self test, and writes `dist/Chicken.dmg`. Open the DMG and drag Chicken onto Applications. The first time you open it, macOS may say it can't check the app: open System Settings > Privacy & Security and click **Open Anyway**.
-
-Setup walks you through Claude Code, Screen Recording and Accessibility (drag the floating Chicken into the list), the microphone, and the Kokoro voice.
+That builds a universal app, runs the self test, and writes `dist/Chicken.dmg`. Open the DMG and drag Chicken onto Applications.
 
 Quick Apple-silicon-only build without a DMG:
 
